@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a6ef5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>My Notebook</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#14213d;--mu:#6b7690;--ac:#1a6ef5;--bd:#e3e8f0;--dn:#d93a3a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#1a2132;--tx:#e8edf7;--mu:#98a3bb;--ac:#5b9bff;--bd:#2a3347;--dn:#ff6b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#1a2132;--tx:#e8edf7;--mu:#98a3bb;--ac:#5b9bff;--bd:#2a3347;--dn:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg)}
+h1{flex:1;font-size:21px;margin:0}h3{margin:22px 0 4px;font-size:15px}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:19px}
+button{font:inherit;cursor:pointer}
+.ib{border:0;background:var(--card);border-radius:12px;width:40px;height:40px;font-size:18px;color:var(--tx)}
+.pad{padding:0 16px 120px;max-width:720px;margin:auto}
+.search,.ti,select,textarea,#di{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit}
+.ti{font-size:20px;font-weight:600}select{margin-top:10px}
+textarea{min-height:55vh;margin-top:10px;resize:none;line-height:1.55}#bk{min-height:110px;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 14px;font-size:14px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 3px rgba(20,33,61,.06)}
+.ct{font-weight:600}.cs{color:var(--mu);font-size:14px;margin:2px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cm,.mu{font-size:13px;color:var(--mu)}
+.lbl{font-size:13px;color:var(--mu);margin:18px 0 0;font-weight:600}
+.fab{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;z-index:4}
+.pri{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:600;box-shadow:0 4px 14px rgba(26,110,245,.35)}
+.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:13px 22px;font-weight:600}
+.pri.dg{background:var(--dn)}
+canvas{display:block;background:#fff;border:1px solid var(--bd);border-radius:14px;touch-action:none;margin-top:10px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0;outline:1px solid var(--bd)}.sw.on{border-color:var(--card);outline:2px solid var(--ac)}
+.empty{text-align:center;color:var(--mu);padding:48px 0}.empty b{display:block;font-size:48px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
+.md{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:340px}.md p{margin:0 0 12px}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center}#lock[hidden]{display:none}
+.lk{text-align:center}.dots{display:flex;gap:14px;justify-content:center;margin:20px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ac)}.dots i.on{background:var(--ac)}
+.keys{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center}.keys button{height:72px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:24px}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.th{position:relative;display:inline-block;margin:8px 8px 0 0}.th img{height:96px;border-radius:12px;display:block}.th b{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:12px}
+.ck{display:flex;gap:8px;align-items:center;margin-top:8px}.ck input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac)}.ck input[type=text]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}.ck input.dn{text-decoration:line-through;color:var(--mu)}.cols{display:flex;gap:8px;margin-top:10px}
+.fab .pri,.fab .sec{padding:13px 16px}
+</style></head><body>
+<div id="app"></div><div id="dlg"></div><div id="lock" hidden></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={notes:[],cats:['Personal','Work','Ideas'],theme:'system',pin:null,sort:'new'},Q='',F='all',cur=null,tm=0;
+try{Object.assign(S,JSON.parse(localStorage.getItem('mynb')||'{}'))}catch(e){}
+const emp=n=>!(n.title||n.body||(n.strokes&&n.strokes.length)||(n.items&&n.items.some(i=>i.t))||(n.imgs&&n.imgs.length));S.notes=S.notes.filter(n=>!emp(n)&&!(n.del&&Date.now()-n.del>2592e6));
+const save=()=>{try{localStorage.setItem('mynb',JSON.stringify(S))}catch(e){toast('Could not save: storage is full or unavailable')}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmt=t=>new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
+function toast(m){let t=$('#toast');t&&t.remove();t=document.createElement('div');t.id='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function theme(){const r=document.documentElement;S.theme==='system'?r.removeAttribute('data-theme'):r.dataset.theme=S.theme}
+function dlg(t,o={}){return new Promise(r=>{const d=$('#dlg');d.innerHTML=`<div class="ov"><div class="md" role="dialog"><p>${t}</p>${o.inp?`<input id="di" placeholder="${o.inp}" maxlength="30">`:''}<div class="row"><button class="sec" id="dn">Cancel</button><button class="pri ${o.danger?'dg':''}" id="dk">${o.ok||'OK'}</button></div></div></div>`;const c=v=>{d.innerHTML='';r(v)};$('#dk').onclick=()=>c(o.inp?($('#di').value.trim()||null):true);$('#dn').onclick=()=>c(null);o.inp&&$('#di').focus()})}
+/* PIN */
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),rnd=()=>b64(crypto.getRandomValues(new Uint8Array(16)));
+async function hp(p,s){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(p),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(s),iterations:150000,hash:'SHA-256'},k,256))}
+function pad(t,cb,can){let v='';const L=$('#lock');L.hidden=false;
+const r=()=>{L.innerHTML=`<div class="lk"><h2>${t}</h2><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<v.length?'on':''}"></i>`).join('')}</div><div class="keys">${[1,2,3,4,5,6,7,8,9,can?'✕':'',0,'⌫'].map(k=>`<button data-k="${k}" aria-label="${k}" ${k===''?'disabled':''}>${k}</button>`).join('')}</div></div>`};r();
+L.onclick=async e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k==='✕'){L.hidden=true;return}if(k==='⌫')v=v.slice(0,-1);else if(v.length<4)v+=k;r();
+if(v.length===4){const ok=await cb(v);if(ok){L.hidden=true;L.innerHTML=''}else{v='';L.classList.add('shake');setTimeout(()=>L.classList.remove('shake'),300);r()}}}}
+const lockApp=()=>{if(S.pin&&$('#lock').hidden)pad('Enter PIN',async p=>await hp(p,S.pin.s)===S.pin.h)};
+const verify=cb=>pad('Enter current PIN',async p=>{if(await hp(p,S.pin.s)!==S.pin.h)return false;setTimeout(cb,0);return true},true);
+const setPin=()=>pad('Choose a 4-digit PIN',p1=>{setTimeout(()=>pad('Confirm PIN',async p2=>{if(p2!==p1)return false;const s=rnd();S.pin={s,h:await hp(p2,s)};save();toast('PIN saved');settings();return true},true),0);return true},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lockApp()});
+/* Home */
+function home(){cur=null;$('#app').innerHTML=`<header><div class="logo">📓</div><h1>My Notebook</h1><button class="ib" data-a="set" aria-label="Settings">⚙️</button></header>
+<div class="pad"><input id="q" class="search" type="search" placeholder="Search title and content" aria-label="Search notes" value="${E(Q)}"><div class="chips" id="chips"></div><div id="items"></div></div>
+<div class="fab"><button class="pri" data-a="new">＋ Note</button><button class="sec" data-a="list">☑ List</button><button class="sec" data-a="draw">✎ Draw</button></div>`;
+$('#q').oninput=e=>{Q=e.target.value;items()};chips();items()}
+function chips(){const c=[['all','All'],['pin','📌 Pinned'],['draw','✎ Handwriting'],...S.cats.map(x=>['c:'+x,x]),['trash','🗑 Trash']];
+$('#chips').innerHTML=c.map(([k,l])=>`<button class="chip ${F===k?'on':''}" data-a="f" data-v="${E(k)}">${E(l)}</button>`).join('')+`<button class="chip" data-a="sort">${S.sort==='new'?'↓ Newest':'↑ Oldest'}</button>`+(F==='trash'?'<button class="chip" data-a="empty">Empty trash</button>':'')}
+function items(){let l=S.notes.filter(n=>{if(F==='trash')return !!n.del;if(n.del)return false;const q=Q.toLowerCase();if(q&&!((n.title||'')+(n.lk?'':' '+(n.body||'')+' '+(n.items||[]).map(i=>i.t).join(' '))).toLowerCase().includes(q))return false;
+return F==='all'||(F==='pin'&&n.pin)||(F==='draw'&&n.draw)||F==='c:'+n.cat});
+l.sort((a,b)=>S.sort==='new'?b.updated-a.updated:a.updated-b.updated);
+const card=n=>`<div class="card" data-a="${F==='trash'?'trash':'open'}" data-id="${n.id}" role="button" tabindex="0" style="border-left:6px solid ${n.col||'var(--bd)'}"><div class="ct">${n.pin?'📌 ':''}${E(n.title||'Untitled')}</div><div class="cs">${n.lk?'🔒 Locked note':n.draw?'✎ Handwriting note':n.items?`☑ ${n.items.filter(i=>i.d).length}/${n.items.length} done`:E((n.body||'').slice(0,90))||'No text'}</div><div class="cm">${n.cat?E(n.cat)+' · ':''}${n.imgs&&n.imgs.length?'🖼 '+n.imgs.length+' · ':''}Edited ${fmt(n.updated)}</div></div>`;
+const p=F==='all'&&!Q?l.filter(n=>n.pin):[],r=p.length?l.filter(n=>!n.pin):l;
+$('#items').innerHTML=l.length?(p.length?'<div class="lbl">Pinned</div>'+p.map(card).join('')+'<div class="lbl">Recent</div>':'')+r.map(card).join(''):`<div class="empty"><b>📝</b>${S.notes.length?'No notes match.':'No notes yet. Tap “New note” to start.'}</div>`}
+/* Editor */
+const C=['#14213d','#1a6ef5','#d93a3a','#1f9d55','#f2a900'];
+function newNote(d){const n={id:uid(),title:'',body:'',cat:F.startsWith('c:')?F.slice(2):'',pin:false,col:'',created:Date.now(),updated:Date.now()};if(d===1){n.draw=true;n.strokes=[]}if(d===2)n.items=[{t:'',d:0}];S.notes.push(n);edit(n.id)}
+function touch(){const s=$('#st');if(s)s.textContent='Saving…';clearTimeout(tm);tm=setTimeout(flush,350)}
+function flush(){clearTimeout(tm);if(!cur||!$('#ti'))return;cur.title=$('#ti').value;if($('#bo'))cur.body=$('#bo').value;cur.updated=Date.now();save();const s=$('#st');if(s)s.textContent='Saved ✓'}
+function edit(id){const n=S.notes.find(x=>x.id===id);if(!n)return home();cur=n;
+$('#app').innerHTML=`<header><button class="ib" data-a="back" aria-label="Back">←</button><h1 id="st">Saved ✓</h1><button class="ib" data-a="lk" aria-label="Lock or unlock note">${n.lk?'🔒':'🔓'}</button><button class="ib" data-a="pin" aria-label="Pin or unpin">${n.pin?'📌':'📍'}</button><button class="ib" data-a="del" aria-label="Delete note">🗑️</button></header>
+<div class="pad"><input id="ti" class="ti" placeholder="Title" aria-label="Title" value="${E(n.title)}"><select id="ca" aria-label="Category"><option value="">No category</option>${S.cats.map(c=>`<option ${c===n.cat?'selected':''}>${E(c)}</option>`).join('')}</select><div class="cols">${K.map(k=>`<button class="sw ${k===(n.col||'')?'on':''}" data-nc="${k}" style="background:${k||'var(--card)'}" aria-label="Note color"></button>`).join('')}</div>
+${n.draw?`<div class="tools">${C.map((c,i)=>`<button class="sw ${i?'':'on'}" data-c="${c}" style="background:${c}" aria-label="Pen color ${i+1}"></button>`).join('')}<button class="chip" data-s="2">S</button><button class="chip on" data-s="5">M</button><button class="chip" data-s="10">L</button><button class="chip" id="er">Eraser</button><button class="chip" id="un" aria-label="Undo">↶</button><button class="chip" id="re" aria-label="Redo">↷</button><button class="chip" id="cl">Clear</button></div><canvas id="cv" aria-label="Drawing area"></canvas>`:n.items?'<div id="ls"></div><button class="chip" data-a="addi" style="margin-top:10px">＋ Add item</button>':`<textarea id="bo" placeholder="Start writing…" aria-label="Note text">${E(n.body)}</textarea>`}${n.draw?'':'<div><button class="chip" data-a="img" style="margin-top:10px">🖼 Add image</button><input type="file" id="fi" accept="image/*" hidden><div id="im"></div></div>'}</div>`;
+$('#ti').oninput=touch;$('#ca').onchange=e=>{n.cat=e.target.value;touch()};$('#bo')&&($('#bo').oninput=touch);n.draw&&cv(n);n.items&&rows();imgs();document.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>{n.col=b.dataset.nc;document.querySelectorAll('[data-nc]').forEach(s=>s.classList.toggle('on',s===b));touch()});const fi=$('#fi');fi&&(fi.onchange=addImg)}
+function cv(n){const c=$('#cv'),w=c.parentElement.clientWidth,h=Math.round(innerHeight*.55),d=devicePixelRatio||1;c.style.width=w+'px';c.style.height=h+'px';c.width=w*d;c.height=h*d;
+const x=c.getContext('2d');let col=C[0],sz=5,er=false,redo=[],cs=null;
+const draw=()=>{x.clearRect(0,0,c.width,c.height);for(const s of n.strokes){x.globalCompositeOperation=s.e?'destination-out':'source-over';x.strokeStyle=s.c;x.lineWidth=s.w*d;x.lineCap=x.lineJoin='round';x.beginPath();s.p.forEach(([a,b],i)=>i?x.lineTo(a*c.width,b*c.height):x.moveTo(a*c.width,b*c.height));if(s.p.length===1)x.lineTo(s.p[0][0]*c.width+.1,s.p[0][1]*c.height);x.stroke()}};
+const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);cs={c:col,w:er?sz*3:sz,e:er,p:[pt(e)]};n.strokes.push(cs);redo=[];draw()};
+c.onpointermove=e=>{if(cs){cs.p.push(pt(e));draw()}};c.onpointerup=c.onpointercancel=()=>{if(cs){cs=null;touch()}};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;er=false;$('#er').classList.remove('on');document.querySelectorAll('[data-c]').forEach(s=>s.classList.toggle('on',s===b))});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sz=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(s=>s.classList.toggle('on',s===b))});
+$('#er').onclick=e=>{er=!er;e.target.classList.toggle('on',er)};
+$('#un').onclick=()=>{if(n.strokes.length){redo.push(n.strokes.pop());draw();touch()}};
+$('#re').onclick=()=>{if(redo.length){n.strokes.push(redo.pop());draw();touch()}};
+$('#cl').onclick=async()=>{if(n.strokes.length&&await dlg('Clear the whole drawing?',{ok:'Clear',danger:1})){n.strokes=[];redo=[];draw();touch()}};draw()}
+const K=['','#f2a900','#d93a3a','#1f9d55','#1a6ef5','#8e5cf0'];
+function rows(){const l=$('#ls');l.innerHTML=cur.items.map((it,i)=>`<div class="ck"><input type="checkbox" data-i="${i}" ${it.d?'checked':''} aria-label="Done"><input type="text" data-t="${i}" value="${E(it.t)}" placeholder="Item" aria-label="Item ${i+1}" class="${it.d?'dn':''}"><button class="ib" data-a="rmi" data-i="${i}" aria-label="Remove item">✕</button></div>`).join('');
+l.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{cur.items[+c.dataset.i].d=c.checked?1:0;touch();rows()});l.querySelectorAll('[data-t]').forEach(c=>c.oninput=()=>{cur.items[+c.dataset.t].t=c.value;touch()})}
+function imgs(){const m=$('#im');if(!m)return;m.innerHTML=(cur.imgs||[]).map((s,i)=>typeof s==='string'&&s.startsWith('data:image/')?`<span class="th"><img src="${s}" alt="Attached image ${i+1}"><b data-a="rmg" data-i="${i}" role="button" aria-label="Remove image">✕</b></span>`:'').join('')}
+function addImg(e){const f=e.target.files[0];e.target.value='';if(!f||!f.type.startsWith('image/'))return toast('Choose an image file');const u=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{const r=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);(cur.imgs=cur.imgs||[]).push(c.toDataURL('image/jpeg',.7));imgs();touch()};im.onerror=()=>toast('Could not read this image');im.src=u}
+/* Settings */
+function settings(){cur=null;$('#app').innerHTML=`<header><button class="ib" data-a="back" aria-label="Back">←</button><h1>Settings</h1></header><div class="pad">
+<h3>Theme</h3><div class="chips">${['system','light','dark'].map(t=>`<button class="chip ${S.theme===t?'on':''}" data-a="theme" data-v="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+<h3>PIN lock</h3><div class="mu">${S.pin?'PIN is on. The app locks when you leave it.':'Lock the app with a 4-digit PIN.'} Notes are stored on this device and are not encrypted.</div><div class="chips">${S.pin?'<button class="chip" data-a="chpin">Change PIN</button><button class="chip" data-a="rmpin">Remove PIN</button>':'<button class="chip" data-a="setpin">Set PIN</button>'}</div>
+<h3>Categories</h3><div class="chips">${S.cats.map(c=>`<span class="chip">${E(c)} <b data-a="delcat" data-v="${E(c)}" role="button" aria-label="Delete ${E(c)}">✕</b></span>`).join('')}<button class="chip" data-a="addcat">＋ Add</button></div>
+<h3>Backup and restore</h3><div class="mu">Export creates a backup as text. Save it somewhere safe. To restore, paste a backup below.</div><textarea id="bk" aria-label="Backup text" placeholder="Backup appears here, or paste one to restore"></textarea><div class="chips"><button class="chip" data-a="exp">Export all</button><button class="chip" data-a="cpy">Copy</button><button class="chip" data-a="imp">Restore</button></div>
+<h3>About My Notebook</h3><div class="mu">Version 1.3. Works offline. No account and no servers: your notes never leave this device.</div>
+<h3>Privacy policy</h3><div class="mu">My Notebook collects no data. Notes, drawings, images and settings stay on this device. Clearing app data deletes them, so export a backup first. <a href="privacy.html" style="color:var(--ac)">Read the full Privacy Policy</a></div>
+<h3>Help</h3><div class="mu">Notes save automatically. Pin a note with 📍. Draw with finger or stylus; undo and redo are in the toolbar. Handwriting is stored as strokes, so you can reopen and keep editing.</div></div>`}
+/* Actions */
+const A={
+set:settings,back(){flush();if(cur&&emp(cur)){S.notes=S.notes.filter(n=>n!==cur);save()}home()},
+new:()=>newNote(),draw:()=>newNote(1),list:()=>newNote(2),open(_,d){const n=S.notes.find(x=>x.id===d.id);n&&n.lk&&S.pin?pad('Enter PIN to open note',async p=>{if(await hp(p,S.pin.s)!==S.pin.h)return false;setTimeout(()=>edit(d.id),0);return true},true):edit(d.id)},img(){$('#fi').click()},rmg(_,d){cur.imgs.splice(+d.i,1);imgs();touch()},
+addi(){cur.items.push({t:'',d:0});rows();touch();[...document.querySelectorAll('[data-t]')].pop().focus()},rmi(_,d){cur.items.splice(+d.i,1);rows();touch()},
+async trash(_,d){const n=S.notes.find(x=>x.id===d.id);if(n&&await dlg('Restore this note from Trash?',{ok:'Restore'})){delete n.del;save();items();toast('Note restored')}},
+async empty(){const t=S.notes.filter(n=>n.del);if(t.length&&await dlg(`Permanently delete ${t.length} note(s) in Trash? This can’t be undone.`,{ok:'Delete all',danger:1})){S.notes=S.notes.filter(n=>!n.del);save();items()}},
+f(_,d){F=d.v;chips();items()},sort(){S.sort=S.sort==='new'?'old':'new';save();chips();items()},
+lk(el){if(!S.pin)return toast('Set an app PIN in Settings first');cur.lk=!cur.lk;el.textContent=cur.lk?'🔒':'🔓';toast(cur.lk?'Note locked':'Note unlocked');flush()},pin(el){cur.pin=!cur.pin;el.textContent=cur.pin?'📌':'📍';flush()},
+async del(){if(await dlg('Move this note to Trash? It is deleted for good after 30 days.',{ok:'Move to Trash',danger:1})){cur.del=Date.now();cur=null;save();home();toast('Moved to Trash')}},
+theme(_,d){S.theme=d.v;theme();save();settings()},setpin:setPin,chpin:()=>verify(setPin),rmpin:()=>verify(()=>{S.pin=null;S.notes.forEach(n=>delete n.lk);save();toast('PIN removed');settings()}),
+async addcat(){const v=await dlg('New category name',{inp:'Category',ok:'Add'});if(v&&!S.cats.includes(v)){S.cats.push(v);save();settings()}},
+async delcat(_,d){if(await dlg(`Delete category “${E(d.v)}”? Notes in it keep their text.`,{ok:'Delete',danger:1})){S.cats=S.cats.filter(c=>c!==d.v);S.notes.forEach(n=>{if(n.cat===d.v)n.cat=''});if(F==='c:'+d.v)F='all';save();settings()}},
+exp(){$('#bk').value=JSON.stringify({app:'mynotebook',version:1,exported:new Date().toISOString(),cats:S.cats,notes:S.notes});$('#bk').select();toast(S.notes.length+' notes exported')},
+async cpy(){if(!$('#bk').value)A.exp();try{await navigator.clipboard.writeText($('#bk').value);toast('Copied')}catch(e){$('#bk').select();toast('Select the text and copy it manually')}},
+async imp(){let j;try{j=JSON.parse($('#bk').value)}catch(e){return toast('Not a valid backup')}
+if(!j||j.app!=='mynotebook'||!Array.isArray(j.notes)||!j.notes.every(n=>n&&typeof n.id==='string'&&typeof n.updated==='number'))return toast('This is not a My Notebook backup');
+if(!await dlg(`Merge ${j.notes.length} notes into this notebook? Existing notes are kept; a note is replaced only if the backup copy is newer.`,{ok:'Restore'}))return;
+let a=0,u=0;j.notes.forEach(n=>{const o=S.notes.find(x=>x.id===n.id);if(!o){S.notes.push(n);a++}else if(n.updated>o.updated){Object.assign(o,n);u++}});
+(j.cats||[]).forEach(c=>{if(typeof c==='string'&&!S.cats.includes(c))S.cats.push(c)});save();toast(`${a} added, ${u} updated`)}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t,t.dataset)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.a==='open')e.target.click()});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+theme();home();lockApp();
+</script></body></html>
